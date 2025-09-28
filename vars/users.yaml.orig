@@ -1,0 +1,10 @@
+users_details:
+- {username: 'ythaile', gecos: 'Yonathan Tefera Haile,yonathanh@unops.org,ICT Senior Manager- Technology Innovation,AFR,HAMCO,Ethiopia,UNOPS', sudo: 'true', temppasswrd: 'Xpin1234!',state: 'present'}
+- {username: 'daprasetyo', gecos: 'Dimas Agung Prasetyo,dimasprasetyoms@gmail.com,Project Leader', sudo: 'true', temppasswrd: 'Xpin1234!',state: 'present'}
+  #- {username: 'nwpurba', gecos: 'Nanda Wardi Purban,nandawardipurba@gmail.com,Moodle Developer', sudo: 'true',temppasswrd: 'Xpin1234!'}
+- {username: 'pppahlawan', gecos: 'Panca Putra Pahlawan,rectapanca@gmail.com,Infrastructure Developer', sudo: 'true',temppasswrd: 'Xpin1234!',state: 'present'}
+- {username: 'dhprakoso', gecos: 'Dimar Hanung Prakoso,dimarhanung@gmail.com,Moodle Developer', sudo: 'true',temppasswrd: 'Xpin1234!',state: 'present'}
+- {username: 'adsaputro', gecos: 'Agung Dwi Saputro,agungsaputro824@gmail.com,Infrastructure Developer', sudo: 'true',temppasswrd: 'Xpin1234!',state: 'present'}
+- {username: 'fazikie', gecos: 'Fantahun Aberra ZIKIE,fantahunz@unops.org,ICT Senior Manager- Technology Innovation,AFR,HAMCO,Ethiopia,UNOPS', sudo: 'true',temppasswrd: 'Xpin1234!',state: 'present'}
+- {username: 'ebmelka', gecos: 'Efrem Bekele Melka,efremm@unops.org,ICT Senior Manager- Technology Innovation,AFR,HAMCO,Ethiopia,UNOPS', sudo: 'true',temppasswrd: 'Xpin1234!',state: 'present'}
+- {username: 'oryxun', gecos: 'UNOPS', sudo: 'true',temppasswrd: 'Xpin1234!',state: 'absent'}

@@ -1,0 +1,66 @@
+---
+- name: user creation playbook in bulk
+  hosts: all
+  become: yes
+  gather_facts: yes
+  vars_files:
+    - vars/users.yaml
+
+  vars:
+        - passwd: "{{ lookup( {{ temppasswrd }}, '/dev/null length=15 encrypt=sha512_crypt') }}"
+        - password2: "{{'{{ temppasswrd }}' | password_hash('sha512')}}"
+
+  tasks:
+
+    - name: Ensure users exist
+      ansible.builtin.user:
+        name: "{{ item.username }}"
+        comment: "{{ item.gecos }}"
+        shell: /bin/bash
+        state: present
+        password: "{{ item.temppasswrd | password_hash('sha512') }}"
+          #password: "{{ lookup(temppasswrd, '/dev/null length=15 chars=ascii_letters') | password_hash('sha512') }}"
+      loop: "{{ users_details }}"
+      tags:
+        - create
+
+    - name: Grant sudo access if required
+      ansible.builtin.copy:
+        dest: "/etc/sudoers.d/{{ item.username }}"
+        content: "{{ item.username }} ALL=(ALL) NOPASSWD:ALL"
+        owner: root
+        group: root
+        mode: '0440'
+      when: item.sudo
+      loop: "{{ users_details }}"
+      tags:
+        - create
+
+    - name: Remove user accounts if marked absent
+      user:
+        name: "{{ item.username }}"
+        state: absent
+        remove: yes   # removes home directory too
+      loop: "{{ users_details }}"
+      when: item.state == "absent"
+      tags:
+        - delete
+
+    - name: Allow sudo access if requested
+      copy:
+        dest: "/etc/sudoers.d/{{ item.username }}"
+        content: "{{ item.username }} ALL=(ALL) NOPASSWD:ALL"
+        mode: '0440'
+      loop: "{{ users_details }}"
+      when: item.sudo | default(false) and item.state == "present"
+      tags:
+        - create
+
+    - name: Remove sudo file if user is absent or not sudo
+      file:
+        path: "/etc/sudoers.d/{{ item.username }}"
+        state: absent
+      loop: "{{ users_details }}"
+      when: item.state == "absent" or not item.sudo | default(false)
+      tags:
+        - delete

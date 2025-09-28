@@ -1,0 +1,2 @@
+users_details:
+- {username: 'ythaile', gecos: 'Yonathan Tefera Haile,yonathanh@unops.org,ICT Senior Manager- Technology Innovation,AFR,HAMCO,Ethiopia,UNOPS', sudo: 'true', temppasswrd: 'Xpin1234!',state: 'present'}
